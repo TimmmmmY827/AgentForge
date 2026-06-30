@@ -1,0 +1,10 @@
+services:
+  agentforge:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: python -m agentforge.main
+    env_file:
+      - .env
+
