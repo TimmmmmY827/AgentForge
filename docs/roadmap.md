@@ -30,22 +30,29 @@
 - Add long-term memory.
 - Add context compression.
 
-## Phase 4: Multi-Agent
+## Phase 4: Multi-Agent (In Progress)
 
-- Add Planner, Executor, Retriever, and Reviewer.
-- Add task board.
-- Add retry and human confirmation hooks.
+- [x] Add simplified Planner.
+- [x] Add Executor.
+- [x] Connect planning, execution, and answer synthesis in an Agent Loop.
+- [ ] Add Retriever and Reviewer.
+- [ ] Add task board.
+- [ ] Add retry and human confirmation hooks.
 
-## Phase 5: Runtime
+## Phase 5: Trace And Logs (In Progress)
+
+- [x] Design model and tool trace data structures.
+- [x] Record model calls, tool calls, duration, and errors.
+- [x] Persist sanitized traces as JSONL.
+- [x] Add a CLI for viewing traces by run ID.
+
+## Phase 6: Runtime
 
 - Add API routes.
-- Add persistence.
-- Add permissions, timeout, retry, and trace.
-- Add Docker deployment.
+- Add permissions, timeout, retry, and Docker deployment.
 
-## Phase 6: Evaluation
+## Phase 7: Evaluation
 
 - Add RAG evaluation set.
 - Add Agent task evaluation.
 - Add cost and latency report.
-

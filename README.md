@@ -17,8 +17,9 @@ AgentForge is a learning-oriented AI Agent project built for interview preparati
 | Phase 2 | RAG knowledge base | Planned |
 | Phase 3 | Memory and context compression | Planned |
 | Phase 4 | Multi-Agent orchestration | Planned |
-| Phase 5 | Runtime, security, observability, Docker | Planned |
-| Phase 6 | Evaluation and portfolio packaging | Planned |
+| Phase 5 | Trace, logs, and CLI inspection | In progress |
+| Phase 6 | Runtime, security, and Docker | Planned |
+| Phase 7 | Evaluation and portfolio packaging | Planned |
 
 ## Architecture
 
@@ -48,6 +49,18 @@ pip install -e ".[dev]"
 pytest
 ```
 
+## Tests
+
+Run the unit test suite and code checks locally:
+
+```bash
+python -m pytest
+python -m ruff check .
+```
+
+The GitHub Actions workflow runs the same checks on Python 3.11 and 3.12 for
+every push and pull request.
+
 ## Repository Layout
 
 ```text
@@ -66,11 +79,14 @@ tests/      Unit tests
 | RAG | `src/agentforge/rag/` |
 | Memory | `src/agentforge/memory/` |
 | Multi-Agent | `src/agentforge/agents/` |
+| Planning | `src/agentforge/planning/` |
 | Runtime and permissions | `src/agentforge/runtime/` |
 | Trace and metrics | `src/agentforge/observability/` |
 | Evaluation | `src/agentforge/evaluation/` |
 
 ## Current Status
 
-This repository is currently initialized as the Phase 0 skeleton.
-
+The LLM abstraction, tool contracts and registry, FileTool, a simplified
+Planner, Executor, Agent Loop, and persistent model/tool traces are
+implemented. The Agent Loop feeds tool execution results back to the LLM for a
+final answer.
