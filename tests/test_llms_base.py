@@ -11,6 +11,7 @@ class EchoLLM(BaseLLM):
         temperature: float = 0.0,
         max_tokens: int | None = None,
         tools=None,
+        run_id: str | None = None,
     ) -> LLMResponse:
         return LLMResponse(
             content=messages[-1].content,
@@ -44,4 +45,3 @@ def test_llm_response_detects_tool_calls() -> None:
 
     assert response.requested_tool_call
     assert response.tool_calls[0].arguments["path"] == "README.md"
-

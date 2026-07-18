@@ -1,5 +1,5 @@
 ---
-title: AgentForge Day 1–2 代码评审与改进清单
+title: AgentForge Phase 1–3 代码评审与改进清单
 tags:
   - agentforge
   - review
@@ -7,9 +7,9 @@ tags:
 status: active
 ---
 
-# AgentForge Day 1–2 代码评审与改进清单
+# AgentForge Phase 1–3 代码评审与改进清单
 
-对 Day 1–2 已完成的 LLM 抽象层、工具系统、可观测性与打包配置做的一次评审。
+对 Phase 1–3 已完成的 LLM 抽象层、工具系统、可观测性与打包配置做的一次评审。
 **有意延后**的架构型优化（如工具 Schema 的 token 成本）见 [[optimization-backlog]]，本清单聚焦"应修"项。
 
 ## 优先级
@@ -91,7 +91,7 @@ status: active
 ### CR-10 — 运行时强依赖里有当前完全没用的包  `{P2}`
 
 - **位置**：`pyproject.toml:11-18`
-- **问题**：`fastapi / pydantic / pydantic-settings / uvicorn` 被列为运行时依赖，但 Day 1–2 代码一个都没用到（纯 dataclass + jsonschema）。核心其实只硬依赖 `jsonschema`。
+- **问题**：`fastapi / pydantic / pydantic-settings / uvicorn` 被列为运行时依赖，但 Phase 1–3 代码一个都没用到（纯 dataclass + jsonschema）。核心其实只硬依赖 `jsonschema`。
 - **建议**：移入对应 extra，等真正引入时再装。
 
 ### CR-11 — `openai` 既是强依赖又被 lazy-import 防御  `{P2}`
@@ -131,7 +131,7 @@ status: active
    - CR-01（`LLMMessage` 加 `tool_calls` + 序列化）—— loop 的入场券。
    - CR-08（加 `run_id`）、CR-09（抽 `TraceRecorder` 抽象）—— loop 一跑就产生大量 trace，现在补几乎零成本。
 2. **边写 loop 边修**：CR-02 / CR-03 / CR-04（契约类小尾巴）。
-3. **一次"Day 2 收尾"清理提交**：CR-05、CR-06、CR-07、CR-10、CR-11、CR-12、测试缺口。
+3. **一次"Phase 3 收尾"清理提交**：CR-05、CR-06、CR-07、CR-10、CR-11、CR-12、测试缺口。
 
 ---
 
