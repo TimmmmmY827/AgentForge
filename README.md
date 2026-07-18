@@ -48,6 +48,18 @@ pip install -e ".[dev]"
 pytest
 ```
 
+## Tests
+
+Run the unit test suite and code checks locally:
+
+```bash
+python -m pytest
+python -m ruff check .
+```
+
+The GitHub Actions workflow runs the same checks on Python 3.11 and 3.12 for
+every push and pull request.
+
 ## Repository Layout
 
 ```text
@@ -73,4 +85,3 @@ tests/      Unit tests
 ## Current Status
 
 This repository is currently initialized as the Phase 0 skeleton.
-
